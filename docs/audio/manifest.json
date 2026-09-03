@@ -1,0 +1,29 @@
+{
+  "split": "train",
+  "sample_rate": 16000,
+  "clip_seconds": 4.0,
+  "shared_gain": 20.54420062695925,
+  "examples": {
+    "quiet": {
+      "source_index": 21762,
+      "file": "quiet.wav",
+      "duration_s": 4.0,
+      "raw_rms": 0.007602,
+      "crest_factor": 1.16
+    },
+    "breathe": {
+      "source_index": 190266,
+      "file": "breathe.wav",
+      "duration_s": 2.77,
+      "raw_rms": 0.008043,
+      "crest_factor": 1.1
+    },
+    "snore": {
+      "source_index": 252191,
+      "file": "snore.wav",
+      "duration_s": 4.0,
+      "raw_rms": 0.010429,
+      "crest_factor": 4.2
+    }
+  }
+}

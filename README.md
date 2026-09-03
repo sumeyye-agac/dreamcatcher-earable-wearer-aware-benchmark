@@ -1,11 +1,21 @@
 # DreamCatcher Earable Wearer-Aware Benchmark
 
-[![Status](https://img.shields.io/badge/status-under%20development-yellow.svg)](#)
 [![Python](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-orange.svg)](https://pytorch.org/)
 [![Dataset](https://img.shields.io/badge/Dataset-DreamCatcher-lightgrey.svg)](https://huggingface.co/datasets/THU-PI-Sensing/DreamCatcher)
 
-> **Note:** This benchmark is under active development. Results and experiment configurations may be updated as new runs complete.
+## At a Glance
+
+✅ The best compact model is **~3.08x smaller** than the more complex model it learns from (23,801 vs 73,411 params) yet lands within **1.11%** of its test macro-F1, a good fit for on-device/wearable inference. Getting there takes more than one training run, though: the larger model is trained first, then a knowledge-distillation (α × τ) sweep on top of it.
+
+| Stage | Params | Test Macro-F1 | Test Acc. |
+|---|---:|---:|---:|
+| CRNN baseline | 73,411 | 🧠 **82.82%** | 86.12% |
+| Best TinyCNN w/ KD+CBAM | 23,801 | 🚀 **81.71%** | 84.95% |
+
+Hear the three classes (click to play on GitHub): [🔊 quiet](docs/audio/quiet.wav) · [🔊 breathe](docs/audio/breathe.wav) · [🔊 snore](docs/audio/snore.wav)
+
+Full breakdown below ↓
 
 Most people who snore have no idea they do, and by the time a sleep disorder is caught, it has often gone unnoticed for years. Clinical diagnosis often requires an overnight lab study, which is expensive, intrusive, and impractical for routine screening.
 
@@ -23,22 +33,17 @@ This repository benchmarks lightweight classifiers on three sleep-relevant sound
 
 ## Results Snapshot (Best-Only Narrative)
 
-- Campaign status: **Phase-1 = 11/11 complete**, **Phase-2 KD = 18/18 complete**
-- Full run-level source of truth: `results/leaderboard.csv`
-
-### Model Journey (Best-Only)
+### Model Journey
 
 In KD scenarios, `CRNN` is used as the teacher and `TinyCNN` as the student.
 
-| Stage | Params | Test F1 | Test Acc. |
+| Stage | Params | Test Macro-F1 | Test Acc. |
 |---|---:|---:|---:|
 | CRNN baseline | 73,411 | 🧠 **82.82%** | 86.12% |
 | TinyCNN baseline | 23,491 | 🪶 **76.87%** | 80.57% |
 | Best TinyCNN w/ KD | 23,491 | 78.87% | 82.23% |
 | Best TinyCNN w/ CBAM | 23,801 | 79.77% | 82.74% |
 | Best TinyCNN w/ KD+CBAM | 23,801 | 🚀 **81.71%** | 84.95% |
-
-`Test F1` refers to macro-F1 on the test split.
 
 Interpretation:
 - Best compact result is KD+CBAM at **81.71%** test macro-F1.
@@ -48,7 +53,7 @@ Interpretation:
 
 ### Parameter Exploration Caveat
 
-This repo includes a broad KD sweep (`alpha x tau`, 18 runs).  
+This repo includes a broad KD sweep (α × τ, 18 runs).  
 README shows only the best-path narrative; full sensitivity and run-level comparisons are in:
 - `notebooks/results_analysis.ipynb`
 - `results/leaderboard.csv`
@@ -62,6 +67,7 @@ Based on: [Wang, Zeyu, et al. "DreamCatcher: A Wearer-aware Multi-modal Sleep Ev
 - This repo uses a filtered 3-class subset: `quiet`, `breathe`, `snore`
 - Audio features: 64-band log-mel spectrograms at 16 kHz
 - Class weights: `1.0,1.5,5.5` (validated against current class imbalance; inverse-frequency approximation)
+- Audio examples for each class are linked at the top of this README; regenerate via `python3 scripts/export_audio_examples.py` ([selection details](docs/audio/manifest.json))
 
 ## Quick Start
 
