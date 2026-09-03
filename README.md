@@ -6,7 +6,7 @@
 
 ## At a Glance
 
-✅ The best compact model is **~3.08x smaller** than the more complex model it learns from (23,801 vs 73,411 params) yet lands within **1.11%** of its test macro-F1, a good fit for on-device/wearable inference. Getting there takes more than one training run, though: the larger model is trained first, then a knowledge-distillation (α × τ) sweep on top of it.
+✅ The best compact model is **~3.08x smaller** than the more complex model it learns from yet lands within **1.11%** of its test macro-F1, a good fit for on-device/wearable inference. Getting there takes more than one training run, though: the larger model is trained first, then a knowledge-distillation (α × τ) sweep on top of it.
 
 | Stage | Params | Test Macro-F1 | Test Acc. |
 |---|---:|---:|---:|
@@ -47,7 +47,7 @@ In KD scenarios, `CRNN` is used as the teacher and `TinyCNN` as the student.
 
 Interpretation:
 - Best compact result is KD+CBAM at **81.71%** test macro-F1.
-- Final teacher gap is **1.11pp** (teacher **82.82%** vs best compact **81.71%**), down from **5.95pp** at TinyCNN baseline.
+- Final teacher gap is **1.11%** (teacher **82.82%** vs best compact **81.71%**), down from **5.95%** at TinyCNN baseline.
 - This is achieved with a much smaller model: **23,801 params** vs **73,411** for teacher (about **3.08x smaller**, ~**67.6% fewer** parameters).
 - Deployment lens: near-teacher F1 with a model that is ~**3.08x** smaller.
 
