@@ -269,3 +269,9 @@ dreamcatcher-earable-wearer-aware-benchmark/
 - `Best TinyCNN w/ KD -> p2_kd_tinycnn_a0p6_t5_seed42`
 - `Best TinyCNN w/ CBAM -> p1_tinycnn_cbam_rr8_sk3_seed42`
 - `Best TinyCNN w/ KD+CBAM -> p2_kd_tinycnn_cbam_rr8_sk3_a0p9_t3_seed42`
+
+## Licence
+
+The code is released under the [MIT License](LICENSE). The DreamCatcher dataset is licensed
+CC BY 4.0 by its authors (see [Dataset](#dataset)); the audio clips in `docs/audio/` are taken
+from it and stay under that licence.
